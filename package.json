@@ -1,0 +1,13 @@
+{
+  "name": "comida-a-casa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Todos los sitios de comida a domicilio de tu zona en una sola página",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "movil": "node server.js --movil",
+    "test": "node --test"
+  }
+}

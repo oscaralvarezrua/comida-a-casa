@@ -1,0 +1,11 @@
+{
+  "zona": "Vilagarcía de Arousa",
+  "puerto": 4321,
+  "palabrasDeZona": ["villa garcia de arousa", "vilagarcia de arousa", "villagarcia de arousa", "villagarcia de arosa", "vilanova de arousa", "vilagarcia", "villagarcia"],
+  "plataformas": {
+    "justeat": { "nombre": "Just Eat", "url": "https://www.just-eat.es/area/36600-vilagarcia-de-arousa" },
+    "glovo": { "nombre": "Glovo", "url": "https://glovoapp.com/es/es/villagarcia-de-arosa/categories/comida_1" },
+    "ubereats": { "nombre": "Uber Eats", "url": "https://www.ubereats.com/es/city/vilagarc%C3%ADa-de-arousa-es-ga" }
+  },
+  "mismoLocal": []
+}

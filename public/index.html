@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Comida a casa</title>
+  <link rel="icon" href="/icono.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/"><img src="/icono.svg" alt="" width="28" height="28">Comida a casa</a>
+    <button type="button" class="boton" id="abrir-listas">Actualizar listas</button>
+  </header>
+
+  <main>
+    <div class="titulo">
+      <h1 id="titulo">Comida a domicilio</h1>
+      <p id="resumen" role="status"></p>
+    </div>
+
+    <form class="filtros" id="filtros" role="search">
+      <input type="search" id="buscar" placeholder="Buscar un sitio o un tipo de comida" aria-label="Buscar" autocomplete="off">
+      <label class="orden"><span>Ordenar por</span>
+        <select id="orden">
+          <option value="nota">Mejor valorados</option>
+          <option value="envio">Envío más barato</option>
+          <option value="tiempo">Más rápidos</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </label>
+      <label class="ficha"><input type="checkbox" id="abierto"><span>Abierto ahora</span></label>
+      <div class="fichas" id="apps" role="group" aria-label="Filtrar por app"></div>
+      <div class="fichas comidas" id="comidas" role="group" aria-label="Filtrar por tipo de comida"></div>
+    </form>
+
+    <div class="aviso" id="aviso" hidden><p></p><button type="button" class="enlace">Añadir</button></div>
+
+    <table class="tabla">
+      <thead><tr id="columnas"></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <p class="nota-pie">Los envíos son orientativos, sin contar gastos de servicio. El precio final lo ves en cada app al poner tu dirección.</p>
+  </main>
+
+  <dialog id="listas" aria-labelledby="listas-titulo">
+    <div class="listas-cabecera">
+      <h2 id="listas-titulo">Actualizar listas</h2>
+      <button type="button" class="boton" id="cerrar-listas">Cerrar</button>
+    </div>
+    <div id="fuentes"></div>
+    <section class="ayuda">
+      <h3>El botón para Just Eat y Uber Eats</h3>
+      <p id="ayuda-movil" hidden>Estas dos listas se actualizan desde el ordenador donde corre la app.</p>
+      <div id="ayuda-pc">
+        <p>Solo la primera vez, arrastra este botón a tu barra de marcadores (si no la ves, pulsa Ctrl+Mayús+B):</p>
+        <p><a class="marcador" id="marcador" draggable="true">Enviar a Comida a casa</a></p>
+        <p>Después, cuando quieras datos nuevos, abre Just Eat o Uber Eats con los enlaces de arriba y pulsa ese marcador.</p>
+        <p id="marcador-pista" role="status"></p>
+      </div>
+    </section>
+  </dialog>
+  <div class="mensaje" id="mensaje" role="status" hidden></div>
+</body>
+</html>
