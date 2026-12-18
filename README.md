@@ -2,6 +2,15 @@
 
 Todos los sitios que reparten en Vilagarcía de Arousa, juntando Just Eat, Glovo y Uber Eats en una sola página. El pedido se hace siempre en la web de cada app.
 
+![Lista de pizzerías y kebabs con el precio de envío de cada app y el más barato en verde](docs/captura.png)
+
+- Filtros por tipo de comida, por app y por abierto ahora, con buscador.
+- Orden por valoración, envío, rapidez o nombre.
+- Una fila por local y una columna por app, con el envío más barato marcado.
+- Adaptada a móvil, con modo claro y oscuro.
+
+Hecha con Node.js, HTML, CSS y JavaScript, sin dependencias.
+
 Necesita Node 22 o superior. No hay que instalar nada más.
 
 ## Abrirla
@@ -33,6 +42,27 @@ Para Just Eat y Uber Eats, pulsa **Actualizar listas** y arrastra **Enviar a Com
 
 Tras cambiarlo, cierra la ventana negra y vuelve a abrir la app.
 
+## Cómo funciona por dentro
+
+```
+Glovo ──────────────── src/glovo.js ─────┐
+                                         ├─ datos/ ─ src/unir.js ─ server.js ─ public/
+Just Eat, Uber Eats ─ public/marcador.js ┘
+                      + src/importar.js
+```
+
+**El mismo local con nombres distintos.** "McDonald's®", "McDonald´s Vilagarcía de Arousa" y "McDonald's (Villagarcia)" son el mismo sitio. [`src/unir.js`](src/unir.js) quita tildes, signos, el nombre del pueblo y palabras genéricas como "doner" o "pizzería", y compara lo que queda. El riesgo es pasarse: si también se ignora "burger", "Burger King" y "King Kebab" acaban siendo el mismo local. Hay una prueba para ese caso.
+
+**Valoraciones comparables.** Just Eat puntúa sobre 5 y Glovo en porcentaje. Se pasan a la misma escala y se aplica una media ajustada por número de votos: cada local parte de una nota neutra que pesa como 15 votos. Así, un 5 con un solo voto no supera a un 4,8 con cientos.
+
+**Datos incrustados en vez de HTML.** Glovo incluye los datos de cada local en los bloques con los que Next.js hidrata la página. [`src/glovo.js`](src/glovo.js) los reconstruye y extrae de ahí, sin depender de clases CSS que cambian a menudo. Las categorías se leen despacio y en segundo plano, una vez al día.
+
+**Respetar los bloqueos.** Just Eat y Uber Eats rechazan los navegadores automáticos. En lugar de intentar saltárselo, un marcador copia la lista que el usuario ya tiene abierta y la pasa a la app.
+
+**No afirmar lo que no se sabe.** Cada lista muestra su antigüedad, los horarios caducan a los 90 minutos y, si Glovo falla, se conserva la última lectura y se avisa.
+
+**Seguridad.** El servidor solo escucha en el propio ordenador salvo que se pida lo contrario, comprueba `Host` y `Origin`, valida todo lo que recibe y solo admite enlaces de cada plataforma. La web usa una política CSP y no inserta texto ajeno como HTML.
+
 ## Para desarrollar
 
-`npm start` la arranca, `npm run movil` la abre a la wifi y `npm test` pasa las pruebas. Los datos se guardan en `datos/`.
+`npm start` la arranca, `npm run movil` la abre a la wifi y `npm test` pasa las 12 pruebas (unión de locales, categorías, valoración, lectura de Glovo, validación y servidor), que no necesitan conexión. Los datos se guardan en `datos/`.
